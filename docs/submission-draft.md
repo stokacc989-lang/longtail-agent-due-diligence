@@ -39,12 +39,12 @@ AI Agents (research / due-diligence agent)
 ## Links
 - Repo: https://github.com/stokacc989-lang/longtail-agent-due-diligence
 - Live demo: repo (CLI agent, no UI) + `examples/` real reports
-- Demo video: <add YouTube/Loom link after recording>
+- Demo video: https://youtu.be/blef-NUIdJM (unlisted, 1:57, EN narration + burned subtitles; uploaded 6 Dec 2026)
 
 ## Pre-submit checklist
-- [ ] Analyst key wired via .env; re-run examples in analyst mode
-- [ ] 2–4 screenshots/GIFs in README (terminal run, memo, evidence table, explorer tx)
-- [ ] Demo video ≤3 min recorded + link public
-- [ ] README setup verified from a clean clone
-- [ ] No keys anywhere in repo history (`git log -p | grep -i key` sanity)
+- [x] Analyst key wired via .env; re-run examples in analyst mode (6 Dec: USDC 20.5/100%, POPCAT 20.0/100%, FEPE 50.0/90%)
+- [x] Screenshots in README (3 image refs verified 6 Dec)
+- [x] Demo video ≤3 min recorded + link public (https://youtu.be/blef-NUIdJM)
+- [x] README setup verified from a clean clone (6 Dec: fresh clone, 25 tests OK)
+- [x] No keys anywhere in repo history (git log -p scan clean 6 Dec)
 - [ ] Submit before 16 Dec 06:59 WIB
