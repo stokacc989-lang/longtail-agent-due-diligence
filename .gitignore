@@ -1,0 +1,8 @@
+# .gitignore — LongTail Agent Due-Diligence
+.env
+*.key
+*keypair*.json
+__pycache__/
+*.pyc
+watch-state.json
+.venv/

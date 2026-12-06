@@ -1,0 +1,464 @@
+{
+  "report_type": "longtail-due-diligence",
+  "version": "1.0",
+  "generated_at": "2026-12-06T00:33:50Z",
+  "data_mode": "demo",
+  "data_mode_label": "DEMO MODE \u2014 CoinGecko public endpoints + GeckoTerminal onchain data (no API key)",
+  "token": {
+    "query": "5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump",
+    "mint": "5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump",
+    "coingecko_id": null,
+    "name": "Pump Quantum Fepe",
+    "symbol": "FEPE",
+    "categories": [],
+    "is_stablecoin_context": false,
+    "market_cap_rank": null,
+    "price_usd": 0.0001470856183,
+    "market_cap_usd": null,
+    "market_cap_proxy_usd": 147085.618332621,
+    "market_cap_proxy_note": "FDV used as market-cap proxy (no CoinGecko listing; assumes fully circulating supply)",
+    "fdv_usd": 147085.618332621,
+    "volume_24h_usd": 422045.38662675,
+    "price_change_24h_pct": null,
+    "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+    "is_token_2022": true,
+    "decimals": 6,
+    "supply_ui": 941550883.104318
+  },
+  "pools": {
+    "total_reserve_usd": 24179.5895,
+    "pool_count": 2,
+    "oldest_pool_created_at": "2026-12-04T14:32:44Z",
+    "top_pool": {
+      "address": "2kL8RRToQjbs1n4oWzELA7G359Fmq4ADiMBrnzA8v8vj",
+      "name": "FEPE / SOL",
+      "reserve_in_usd": 24179.5895,
+      "pool_created_at": "2026-12-04T17:17:35Z",
+      "volume_24h_usd": 422045.38662675
+    },
+    "pools": [
+      {
+        "address": "2kL8RRToQjbs1n4oWzELA7G359Fmq4ADiMBrnzA8v8vj",
+        "name": "FEPE / SOL",
+        "reserve_in_usd": 24179.5895,
+        "pool_created_at": "2026-12-04T17:17:35Z",
+        "volume_24h_usd": 422045.38662675
+      },
+      {
+        "address": "2byHy8qq4gvSNeYkC4KVsKX7PvWfL3PNJBE7gMJ82JHi",
+        "name": "FEPE / SOL",
+        "reserve_in_usd": 0.0,
+        "pool_created_at": "2026-12-04T14:32:44Z",
+        "volume_24h_usd": 0.0
+      }
+    ]
+  },
+  "signals": [
+    {
+      "name": "mint_authority",
+      "title": "Mint authority",
+      "weight": 15,
+      "points": 0.0,
+      "available": true,
+      "verdict": "REVOKED",
+      "detail": "Supply is fixed; nobody can mint new tokens.",
+      "figures": [
+        {
+          "label": "mint_authority",
+          "value": "revoked (None)",
+          "unit": "",
+          "evidence": [
+            "E7"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "freeze_authority",
+      "title": "Freeze authority",
+      "weight": 10,
+      "points": 0.0,
+      "available": true,
+      "verdict": "REVOKED",
+      "detail": "No account can be frozen by an authority.",
+      "figures": [
+        {
+          "label": "freeze_authority",
+          "value": "revoked (None)",
+          "unit": "",
+          "evidence": [
+            "E7"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "holder_concentration",
+      "title": "Holder concentration",
+      "weight": 15,
+      "points": null,
+      "available": false,
+      "verdict": "UNAVAILABLE",
+      "detail": "Largest-accounts or supply data unavailable.",
+      "figures": []
+    },
+    {
+      "name": "liquidity_depth",
+      "title": "Liquidity depth",
+      "weight": 15,
+      "points": 15.0,
+      "available": true,
+      "verdict": "CRITICAL",
+      "detail": "Aggregate DEX pool reserve is $24,180 across 2 pool(s). Reserve is what actually pays sellers; below ~$250k even modest exits move price hard.",
+      "figures": [
+        {
+          "label": "total_pool_reserve_usd",
+          "value": 24179.59,
+          "unit": "USD",
+          "evidence": [
+            "E4"
+          ]
+        },
+        {
+          "label": "pool_count",
+          "value": 2,
+          "unit": "pools",
+          "evidence": [
+            "E4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "liquidity_ratio",
+      "title": "Liquidity vs market cap",
+      "weight": 10,
+      "points": 0.0,
+      "available": true,
+      "verdict": "HEALTHY",
+      "detail": "Pool reserve equals 16.44% of market cap. A low ratio means the quoted market cap is mostly notional \u2014 it cannot be realized by sellers.",
+      "figures": [
+        {
+          "label": "reserve_to_mcap_pct",
+          "value": 16.439,
+          "unit": "%",
+          "evidence": [
+            "E4",
+            "E3"
+          ]
+        },
+        {
+          "label": "market_cap_usd",
+          "value": 147085.62,
+          "unit": "USD",
+          "evidence": [
+            "E4",
+            "E3"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "volume_health",
+      "title": "24h volume health",
+      "weight": 10,
+      "points": 6.0,
+      "available": true,
+      "verdict": "EXTREME CHURN",
+      "detail": "24h volume exceeds market cap \u2014 classic wash-trading / bot-churn signature.",
+      "figures": [
+        {
+          "label": "volume_24h_usd",
+          "value": 422045.39,
+          "unit": "USD",
+          "evidence": [
+            "E4",
+            "E3"
+          ]
+        },
+        {
+          "label": "volume_to_mcap_pct",
+          "value": 286.939,
+          "unit": "%",
+          "evidence": [
+            "E4",
+            "E3"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "volatility_30d",
+      "title": "30d volatility",
+      "weight": 10,
+      "points": 10.0,
+      "available": true,
+      "verdict": "EXTREME",
+      "detail": "Daily-equivalent log-return volatility over the fetched window (1h closes scaled to daily) is 118.9%. Long-tail tokens above ~10%/day routinely halve or double within a week.",
+      "figures": [
+        {
+          "label": "daily_volatility_pct",
+          "value": 118.88,
+          "unit": "%/day",
+          "evidence": [
+            "E6"
+          ]
+        },
+        {
+          "label": "history_points",
+          "value": 32,
+          "unit": "points",
+          "evidence": [
+            "E6"
+          ]
+        },
+        {
+          "label": "history_period_hours",
+          "value": 1.0,
+          "unit": "hours",
+          "evidence": [
+            "E6"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ath_drawdown",
+      "title": "Drawdown from ATH",
+      "weight": 5,
+      "points": null,
+      "available": false,
+      "verdict": "UNAVAILABLE",
+      "detail": "ATH data unavailable.",
+      "figures": []
+    },
+    {
+      "name": "fdv_overhang",
+      "title": "FDV overhang",
+      "weight": 5,
+      "points": null,
+      "available": false,
+      "verdict": "UNAVAILABLE",
+      "detail": "FDV or market-cap data unavailable.",
+      "figures": []
+    },
+    {
+      "name": "age",
+      "title": "Market age",
+      "weight": 5,
+      "points": 5.0,
+      "available": true,
+      "verdict": "NEWBORN",
+      "detail": "Oldest known DEX pool is 1 days old. Most long-tail rugs and abandonments happen inside the first month.",
+      "figures": [
+        {
+          "label": "oldest_pool_created_at",
+          "value": "2026-12-04T14:32:44Z",
+          "unit": "",
+          "evidence": [
+            "E4"
+          ]
+        },
+        {
+          "label": "market_age_days",
+          "value": 1,
+          "unit": "days",
+          "evidence": [
+            "E4"
+          ]
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "risk_score": 48.0,
+    "band": "MODERATE RISK",
+    "band_note": "Tradable with care; named weaknesses deserve position-size respect.",
+    "coverage_pct": 75.0,
+    "points": 36.0,
+    "available_weight": 75,
+    "total_weight": 100
+  },
+  "comparables": {
+    "category": null,
+    "peers": [],
+    "median_mcap_usd": null,
+    "mcap_percentile": null,
+    "evidence": []
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "coingecko",
+      "endpoint": "https://api.coingecko.com/api/v3/coins/solana/contract/5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump",
+      "fetched_at": "2026-12-06T00:33:10Z",
+      "http_status": 404,
+      "ok": false,
+      "note": "HTTP 404"
+    },
+    {
+      "id": "E2",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump",
+      "fetched_at": "2026-12-06T00:33:21Z",
+      "http_status": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "E3",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump",
+      "fetched_at": "2026-12-06T00:33:31Z",
+      "http_status": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "E4",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump/pools",
+      "fetched_at": "2026-12-06T00:33:41Z",
+      "http_status": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "E5",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/pools/2kL8RRToQjbs1n4oWzELA7G359Fmq4ADiMBrnzA8v8vj/ohlcv/day",
+      "fetched_at": "2026-12-06T00:33:45Z",
+      "http_status": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "E6",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/pools/2kL8RRToQjbs1n4oWzELA7G359Fmq4ADiMBrnzA8v8vj/ohlcv/hour",
+      "fetched_at": "2026-12-06T00:33:46Z",
+      "http_status": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "E7",
+      "source": "solana-rpc",
+      "endpoint": "https://solana-rpc.publicnode.com getAccountInfo",
+      "fetched_at": "2026-12-06T00:33:47Z",
+      "http_status": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "E8",
+      "source": "solana-rpc",
+      "endpoint": "https://solana-rpc.publicnode.com getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:33:48Z",
+      "http_status": 403,
+      "ok": false,
+      "note": "HTTP 403"
+    },
+    {
+      "id": "E9",
+      "source": "solana-rpc",
+      "endpoint": "https://api.mainnet-beta.solana.com getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:33:49Z",
+      "http_status": 403,
+      "ok": false,
+      "note": "HTTP 403"
+    },
+    {
+      "id": "E10",
+      "source": "solana-rpc",
+      "endpoint": "https://solana.drpc.org getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:33:50Z",
+      "http_status": 400,
+      "ok": false,
+      "note": "HTTP 400"
+    },
+    {
+      "id": "E11",
+      "source": "solana-rpc",
+      "endpoint": "https://solana-rpc.publicnode.com getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:33:50Z",
+      "http_status": null,
+      "ok": false,
+      "note": "transport error: ConnectionError"
+    },
+    {
+      "id": "E12",
+      "source": "solana-rpc",
+      "endpoint": "https://api.mainnet-beta.solana.com getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:33:50Z",
+      "http_status": null,
+      "ok": false,
+      "note": "transport error: ProxyError"
+    },
+    {
+      "id": "E13",
+      "source": "solana-rpc",
+      "endpoint": "https://solana.drpc.org getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:33:50Z",
+      "http_status": null,
+      "ok": false,
+      "note": "transport error: ProxyError"
+    },
+    {
+      "id": "E14",
+      "source": "solana-rpc",
+      "endpoint": "https://solana-rpc.publicnode.com getTokenSupply",
+      "fetched_at": "2026-12-06T00:33:50Z",
+      "http_status": null,
+      "ok": false,
+      "note": "transport error: ProxyError"
+    },
+    {
+      "id": "E15",
+      "source": "solana-rpc",
+      "endpoint": "https://api.mainnet-beta.solana.com getTokenSupply",
+      "fetched_at": "2026-12-06T00:33:50Z",
+      "http_status": null,
+      "ok": false,
+      "note": "transport error: ProxyError"
+    },
+    {
+      "id": "E16",
+      "source": "solana-rpc",
+      "endpoint": "https://solana.drpc.org getTokenSupply",
+      "fetched_at": "2026-12-06T00:33:50Z",
+      "http_status": null,
+      "ok": false,
+      "note": "transport error: ProxyError"
+    },
+    {
+      "id": "E17",
+      "source": "solana-rpc",
+      "endpoint": "https://solana-rpc.publicnode.com getTokenSupply",
+      "fetched_at": "2026-12-06T00:33:50Z",
+      "http_status": null,
+      "ok": false,
+      "note": "transport error: ProxyError"
+    },
+    {
+      "id": "E18",
+      "source": "solana-rpc",
+      "endpoint": "https://api.mainnet-beta.solana.com getTokenSupply",
+      "fetched_at": "2026-12-06T00:33:50Z",
+      "http_status": null,
+      "ok": false,
+      "note": "transport error: ProxyError"
+    },
+    {
+      "id": "E19",
+      "source": "solana-rpc",
+      "endpoint": "https://solana.drpc.org getTokenSupply",
+      "fetched_at": "2026-12-06T00:33:50Z",
+      "http_status": null,
+      "ok": false,
+      "note": "transport error: ProxyError"
+    }
+  ],
+  "attribution": "Market data by CoinGecko (https://www.coingecko.com). Onchain pool data via CoinGecko onchain / GeckoTerminal. Solana state via public JSON-RPC.",
+  "disclaimer": "Automated risk screening from public data. Not financial advice. Every figure cites its source in the evidence list; verify before acting."
+}
