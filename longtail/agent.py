@@ -303,15 +303,35 @@ class DueDiligenceAgent:
 
     @staticmethod
     def _normalize_cg_holders(payload, supply_ui: float | None) -> list | None:
-        """Normalize CoinGecko onchain top_holders into RPC-like shape."""
-        if not payload or not isinstance(payload.get("data"), list):
+        """Normalize CoinGecko onchain top_holders into RPC-like shape.
+
+        Live Analyst response shape (verified 2026-12-06):
+        ``{"data": {"id": ..., "type": "top_holder", "attributes":
+        {"holders": [{"rank": 1, "address": ..., "amount": "...",
+        "percentage": "...", "value": "..."}, ...]}}}``.
+        A legacy list shape (``data: [{attributes: {amount}}]``) is
+        also accepted so either payload normalizes identically.
+        """
+        if not payload or not isinstance(payload, dict):
             return None
+        data = payload.get("data")
+        holders: list = []
+        if isinstance(data, dict):
+            attrs = data.get("attributes") or {}
+            raw = attrs.get("holders")
+            if isinstance(raw, list):
+                holders = raw
+        elif isinstance(data, list):
+            holders = data
         out = []
-        for item in payload["data"]:
-            attrs = item.get("attributes") or {}
-            amount = _f(attrs.get("amount"))
+        for item in holders:
+            if not isinstance(item, dict):
+                continue
+            # list-shape items nest fields under "attributes"
+            src = item.get("attributes") if isinstance(item.get("attributes"), dict) else item
+            amount = _f(src.get("amount"))
             if amount is None and supply_ui:
-                pct = _f(attrs.get("percentage"))
+                pct = _f(src.get("percentage"))
                 if pct is not None:
                     amount = supply_ui * pct / 100.0
             if amount is not None:

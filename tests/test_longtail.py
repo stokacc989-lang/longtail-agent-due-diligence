@@ -200,6 +200,32 @@ class TestNormalizePools(unittest.TestCase):
         self.assertEqual(out["oldest_pool_created_at"], "2026-01-01T00:00:00Z")
 
 
+class TestNormalizeCgHolders(unittest.TestCase):
+    def test_live_analyst_shape(self):
+        from longtail.agent import DueDiligenceAgent
+
+        # Shape verified live against pro-api top_holders (2026-12-06):
+        # data is a dict whose attributes.holders is the holder list.
+        payload = {"data": {"id": "solana_X", "type": "top_holder",
+                            "attributes": {"holders": [
+                                {"rank": 1, "address": "A", "amount": "300.5",
+                                 "percentage": "30.05", "value": "1"},
+                                {"rank": 2, "address": "B", "amount": "100",
+                                 "percentage": "10.0", "value": "1"},
+                            ]}}}
+        out = DueDiligenceAgent._normalize_cg_holders(payload, 1000.0)
+        self.assertEqual(out, [{"uiAmount": 300.5}, {"uiAmount": 100.0}])
+
+    def test_legacy_list_shape_and_percentage_fallback(self):
+        from longtail.agent import DueDiligenceAgent
+
+        payload = {"data": [{"attributes": {"percentage": "25.0"}}]}
+        out = DueDiligenceAgent._normalize_cg_holders(payload, 200.0)
+        self.assertEqual(out, [{"uiAmount": 50.0}])
+        self.assertIsNone(DueDiligenceAgent._normalize_cg_holders(None, 200.0))
+        self.assertIsNone(DueDiligenceAgent._normalize_cg_holders({"data": {}}, 200.0))
+
+
 class TestKeypairFormats(unittest.TestCase):
     def test_cli_and_b58_formats(self):
         import json as _json
