@@ -15,6 +15,10 @@ onwards.
 
 ![Terminal demo](docs/demo-terminal.png)
 
+![Due-diligence memo](docs/demo-memo.png)
+
+![Evidence trail — every figure cites its fetch](docs/demo-evidence.png)
+
 ## Quick start
 
 ```bash

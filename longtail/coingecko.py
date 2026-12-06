@@ -68,6 +68,9 @@ class CoinGeckoClient:
             },
         )
 
+    def categories_list(self) -> FetchResult:
+        return self._get("/coins/categories/list")
+
     def coin_by_contract(self, address: str) -> FetchResult:
         return self._get(f"/coins/solana/contract/{address}")
 
@@ -76,3 +79,6 @@ class CoinGeckoClient:
 
     def onchain_token_pools(self, address: str) -> FetchResult:
         return self._get(f"/onchain/networks/solana/tokens/{address}/pools")
+
+    def onchain_top_holders(self, address: str) -> FetchResult:
+        return self._get(f"/onchain/networks/solana/tokens/{address}/top_holders")

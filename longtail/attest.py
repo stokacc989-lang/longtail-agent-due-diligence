@@ -158,16 +158,38 @@ def _rpc(url: str, method: str, params: list, timeout: float = 20.0):
 
 
 def load_keypair(path: str) -> tuple[bytes, bytes]:
-    """Load a Solana CLI keypair JSON (64-byte array). Returns (seed, pubkey)."""
+    """Load a Solana keypair. Returns (seed, pubkey).
+
+    Accepted formats:
+    - Solana CLI JSON: array of 64 ints (seed || pubkey)
+    - {"secret_b58": "<base58 of 64-byte secret or 32-byte seed>",
+       "public": "<base58 pubkey>"}
+    - {"secretKey": [64 ints]}
+    The derived pubkey is always checked against the stored one.
+    """
     with open(path, encoding="utf-8") as fh:
         raw = json.load(fh)
-    data = bytes(raw)
-    if len(data) != 64:
-        raise ValueError(f"expected 64-byte keypair, got {len(data)}")
-    seed, pubkey = data[:32], data[32:]
-    derived = ed25519_publickey(seed)
-    if derived != pubkey:
+    stored_pubkey: bytes | None = None
+    if isinstance(raw, list):
+        data = bytes(raw)
+    elif isinstance(raw, dict) and "secret_b58" in raw:
+        data = b58decode(raw["secret_b58"])
+        if raw.get("public"):
+            stored_pubkey = b58decode(raw["public"])
+    elif isinstance(raw, dict) and "secretKey" in raw:
+        data = bytes(raw["secretKey"])
+    else:
+        raise ValueError("unrecognized keypair format")
+    if len(data) == 64:
+        seed, pubkey = data[:32], data[32:]
+    elif len(data) == 32:
+        seed, pubkey = data, ed25519_publickey(data)
+    else:
+        raise ValueError(f"expected 32- or 64-byte secret, got {len(data)}")
+    if ed25519_publickey(seed) != pubkey:
         raise ValueError("keypair pubkey does not match seed-derived pubkey")
+    if stored_pubkey is not None and stored_pubkey != pubkey:
+        raise ValueError("stored public key does not match secret")
     return seed, pubkey
 
 

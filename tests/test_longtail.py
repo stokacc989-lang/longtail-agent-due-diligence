@@ -66,6 +66,12 @@ class TestMintParse(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_mint_account(b"\x00" * 10)
 
+    def test_base58_data_shape(self):
+        # bare-params getAccountInfo returns base58 string data, not [b64, enc]
+        raw = make_mint(mint_auth=AUTH)
+        parsed = parse_mint_account(b58decode(b58encode(raw)))
+        self.assertEqual(parsed["mint_authority"], AUTH)
+
 
 class TestSignals(unittest.TestCase):
     def test_mint_authority_active_scores_max(self):
@@ -166,6 +172,57 @@ class TestMemoTx(unittest.TestCase):
         self.assertEqual(signed[0], 1)
         self.assertEqual(len(signed), 1 + 64 + len(message))
         self.assertTrue(signed.endswith(b"longtail-dd test"))
+
+
+class TestNormalizePools(unittest.TestCase):
+    def test_empty_payload_top_pool_none(self):
+        from longtail.agent import normalize_pools
+
+        out = normalize_pools(None)
+        self.assertIsNone(out["top_pool"])
+        # regression: (pools.get("top_pool") or {}) must not crash
+        self.assertIsNone((out.get("top_pool") or {}).get("address"))
+
+    def test_pools_sorted_by_reserve(self):
+        from longtail.agent import normalize_pools
+
+        payload = {"data": [
+            {"attributes": {"address": "A", "name": "A/SOL", "reserve_in_usd": "100",
+                            "pool_created_at": "2026-01-02T00:00:00Z",
+                            "volume_usd": {"h24": "10"}}},
+            {"attributes": {"address": "B", "name": "B/SOL", "reserve_in_usd": "5000",
+                            "pool_created_at": "2026-01-01T00:00:00Z",
+                            "volume_usd": {"h24": "20"}}},
+        ]}
+        out = normalize_pools(payload)
+        self.assertEqual(out["top_pool"]["address"], "B")
+        self.assertEqual(out["total_reserve_usd"], 5100.0)
+        self.assertEqual(out["oldest_pool_created_at"], "2026-01-01T00:00:00Z")
+
+
+class TestKeypairFormats(unittest.TestCase):
+    def test_cli_and_b58_formats(self):
+        import json as _json
+        import tempfile
+
+        from longtail.attest import load_keypair
+        from longtail.solana_rpc import b58encode as _b58
+
+        seed = bytes.fromhex(
+            "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60"
+        )
+        pk = ed25519_publickey(seed)
+        with tempfile.TemporaryDirectory() as td:
+            cli = f"{td}/cli.json"
+            with open(cli, "w") as fh:
+                _json.dump(list(seed + pk), fh)
+            s, p = load_keypair(cli)
+            self.assertEqual((s, p), (seed, pk))
+            b58f = f"{td}/b58.json"
+            with open(b58f, "w") as fh:
+                _json.dump({"public": _b58(pk), "secret_b58": _b58(seed + pk)}, fh)
+            s, p = load_keypair(b58f)
+            self.assertEqual((s, p), (seed, pk))
 
 
 class TestReport(unittest.TestCase):

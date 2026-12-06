@@ -1,0 +1,551 @@
+{
+  "report_type": "longtail-due-diligence",
+  "version": "1.0",
+  "generated_at": "2026-12-06T00:57:29Z",
+  "data_mode": "demo",
+  "data_mode_label": "DEMO MODE \u2014 CoinGecko public endpoints + GeckoTerminal onchain data (no API key)",
+  "token": {
+    "query": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "coingecko_id": "usd-coin",
+    "name": "USDC",
+    "symbol": "USDC",
+    "categories": [
+      "Stablecoins",
+      "USD Stablecoin",
+      "Solana Ecosystem",
+      "Avalanche Ecosystem",
+      "Polygon Ecosystem",
+      "Near Protocol Ecosystem",
+      "Arbitrum Ecosystem",
+      "Celo Ecosystem",
+      "Ethereum Ecosystem",
+      "XDC Ecosystem",
+      "Cronos Ecosystem",
+      "Algorand Ecosystem",
+      "Optimism Ecosystem",
+      "Aptos Ecosystem",
+      "ZkSync Ecosystem",
+      "Sui Ecosystem",
+      "Base Ecosystem",
+      "Injective Ecosystem",
+      "Starknet Ecosystem",
+      "Hedera Ecosystem",
+      "Stellar Ecosystem",
+      "XRP Ledger Ecosystem",
+      "X Layer Ecosystem",
+      "Hyperliquid Ecosystem",
+      "Sonic Ecosystem",
+      "Fiat-backed Stablecoin",
+      "Sei Network Ecosystem",
+      "World Chain Ecosystem",
+      "Morph L2 Ecosystem",
+      "World Liberty Financial Portfolio",
+      "Ink Ecosystem",
+      "Made in USA",
+      "Unichain Ecosystem",
+      "HyperEVM Ecosystem",
+      "Plume Network Ecosystem",
+      "Plasma Ecosystem",
+      "Monad Ecosystem",
+      "Base Native",
+      "MiCA-Compliant Stablecoin",
+      "Arc Ecosystem",
+      "GENIUS Act Compliant Stablecoin",
+      "Pharos Ecosystem",
+      "Elysium (Kinetiq) Ecosystem"
+    ],
+    "is_stablecoin_context": true,
+    "market_cap_rank": 4,
+    "price_usd": 0.999524,
+    "market_cap_usd": 68829084917.0,
+    "market_cap_proxy_usd": null,
+    "market_cap_proxy_note": null,
+    "fdv_usd": 68829545831.0,
+    "volume_24h_usd": 27786595321.0,
+    "price_change_24h_pct": -0.01028,
+    "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "is_token_2022": false,
+    "decimals": 6,
+    "supply_ui": 8168752471.117204
+  },
+  "pools": {
+    "total_reserve_usd": 53721338648.6951,
+    "pool_count": 20,
+    "oldest_pool_created_at": "2026-05-01T00:00:06Z",
+    "top_pool": {
+      "address": "G2h61aaxmS1QYGaR25BXDh8d9NHjfnE2Yh6WYTvZGXpP",
+      "name": "MONERO / USDC",
+      "reserve_in_usd": 8062832193.4296,
+      "pool_created_at": "2026-12-01T16:07:24Z",
+      "volume_24h_usd": 403031.582555039
+    },
+    "pools": [
+      {
+        "address": "G2h61aaxmS1QYGaR25BXDh8d9NHjfnE2Yh6WYTvZGXpP",
+        "name": "MONERO / USDC",
+        "reserve_in_usd": 8062832193.4296,
+        "pool_created_at": "2026-12-01T16:07:24Z",
+        "volume_24h_usd": 403031.582555039
+      },
+      {
+        "address": "6nZfZE76wXYCSnRwmpQs1Dvz9QqyYNEzffDRUccHKvQy",
+        "name": "MONERO / USDC",
+        "reserve_in_usd": 5941874075.2517,
+        "pool_created_at": "2026-12-05T05:48:22Z",
+        "volume_24h_usd": 962313.019398834
+      },
+      {
+        "address": "8EA4X4qBCZQWs7iei1BkfEcRRTZizkR8YpkpqLaBLM4X",
+        "name": "TAO / USDC",
+        "reserve_in_usd": 5021353222.0481,
+        "pool_created_at": "2026-06-18T10:48:00Z",
+        "volume_24h_usd": 142721.232000071
+      },
+      {
+        "address": "GhrdYUMuDWe85hgtkyTZQMEMh29ZMZiX57aomT1wqLy6",
+        "name": "APT / USDC",
+        "reserve_in_usd": 4914265776.5341,
+        "pool_created_at": "2026-11-14T18:23:34Z",
+        "volume_24h_usd": 204804.622115767
+      },
+      {
+        "address": "7QDQPV3rKZxVCL9H3w7bpHkSsUFssWRAYHqPpoY11BH",
+        "name": "TAO / USDC",
+        "reserve_in_usd": 4519484048.9409,
+        "pool_created_at": "2026-07-11T14:13:10Z",
+        "volume_24h_usd": 142661.222905542
+      }
+    ]
+  },
+  "signals": [
+    {
+      "name": "mint_authority",
+      "title": "Mint authority",
+      "weight": 15,
+      "points": 7.5,
+      "available": true,
+      "verdict": "ACTIVE",
+      "detail": "Mint authority is live. Expected for a centrally issued stablecoin, but supply can still be expanded by the issuer.",
+      "figures": [
+        {
+          "label": "mint_authority",
+          "value": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+          "unit": "",
+          "evidence": [
+            "E5"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "freeze_authority",
+      "title": "Freeze authority",
+      "weight": 10,
+      "points": 5.0,
+      "available": true,
+      "verdict": "ACTIVE",
+      "detail": "Freeze authority is live. Standard for regulated stablecoins (sanctions compliance), but holders can be frozen.",
+      "figures": [
+        {
+          "label": "freeze_authority",
+          "value": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+          "unit": "",
+          "evidence": [
+            "E5"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "holder_concentration",
+      "title": "Holder concentration",
+      "weight": 15,
+      "points": null,
+      "available": false,
+      "verdict": "UNAVAILABLE",
+      "detail": "Largest-accounts or supply data unavailable.",
+      "figures": []
+    },
+    {
+      "name": "liquidity_depth",
+      "title": "Liquidity depth",
+      "weight": 15,
+      "points": 0.0,
+      "available": true,
+      "verdict": "DEEP",
+      "detail": "Aggregate DEX pool reserve is $53,721,338,649 across 20 pool(s). Reserve is what actually pays sellers; below ~$250k even modest exits move price hard.",
+      "figures": [
+        {
+          "label": "total_pool_reserve_usd",
+          "value": 53721338648.7,
+          "unit": "USD",
+          "evidence": [
+            "E4"
+          ]
+        },
+        {
+          "label": "pool_count",
+          "value": 20,
+          "unit": "pools",
+          "evidence": [
+            "E4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "liquidity_ratio",
+      "title": "Liquidity vs market cap",
+      "weight": 10,
+      "points": 0.0,
+      "available": true,
+      "verdict": "HEALTHY",
+      "detail": "Pool reserve equals 78.05% of market cap. A low ratio means the quoted market cap is mostly notional \u2014 it cannot be realized by sellers.",
+      "figures": [
+        {
+          "label": "reserve_to_mcap_pct",
+          "value": 78.05,
+          "unit": "%",
+          "evidence": [
+            "E4",
+            "E2"
+          ]
+        },
+        {
+          "label": "market_cap_usd",
+          "value": 68829084917.0,
+          "unit": "USD",
+          "evidence": [
+            "E4",
+            "E2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "volume_health",
+      "title": "24h volume health",
+      "weight": 10,
+      "points": 3.0,
+      "available": true,
+      "verdict": "HOT",
+      "detail": "24h volume is 30-100% of market cap \u2014 speculative churn; entries chase momentum.",
+      "figures": [
+        {
+          "label": "volume_24h_usd",
+          "value": 27786595321.0,
+          "unit": "USD",
+          "evidence": [
+            "E2",
+            "E2"
+          ]
+        },
+        {
+          "label": "volume_to_mcap_pct",
+          "value": 40.37,
+          "unit": "%",
+          "evidence": [
+            "E2",
+            "E2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "volatility_30d",
+      "title": "30d volatility",
+      "weight": 10,
+      "points": 0.0,
+      "available": true,
+      "verdict": "CALM",
+      "detail": "Daily-equivalent log-return volatility over the fetched window (daily closes) is 0.0%. Long-tail tokens above ~10%/day routinely halve or double within a week.",
+      "figures": [
+        {
+          "label": "daily_volatility_pct",
+          "value": 0.01,
+          "unit": "%/day",
+          "evidence": [
+            "E3"
+          ]
+        },
+        {
+          "label": "history_points",
+          "value": 721,
+          "unit": "points",
+          "evidence": [
+            "E3"
+          ]
+        },
+        {
+          "label": "history_period_hours",
+          "value": 24.0,
+          "unit": "hours",
+          "evidence": [
+            "E3"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ath_drawdown",
+      "title": "Drawdown from ATH",
+      "weight": 5,
+      "points": 0.0,
+      "available": true,
+      "verdict": "NEAR ATH",
+      "detail": "Price is 4.2% below its all-time high ($1.043 on 2018-11-14T16:00:00.000Z).",
+      "figures": [
+        {
+          "label": "ath_usd",
+          "value": 1.043,
+          "unit": "USD",
+          "evidence": [
+            "E2"
+          ]
+        },
+        {
+          "label": "ath_date",
+          "value": "2018-11-14T16:00:00.000Z",
+          "unit": "",
+          "evidence": [
+            "E2"
+          ]
+        },
+        {
+          "label": "drawdown_from_ath_pct",
+          "value": 4.17,
+          "unit": "%",
+          "evidence": [
+            "E2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fdv_overhang",
+      "title": "FDV overhang",
+      "weight": 5,
+      "points": 0.0,
+      "available": true,
+      "verdict": "FULLY DILUTED",
+      "detail": "Fully-diluted valuation is 1.00x market cap. The gap is future supply (unlocks/emissions) that current holders will be diluted by.",
+      "figures": [
+        {
+          "label": "fdv_usd",
+          "value": 68829545831.0,
+          "unit": "USD",
+          "evidence": [
+            "E2"
+          ]
+        },
+        {
+          "label": "fdv_to_mcap",
+          "value": 1.0,
+          "unit": "x",
+          "evidence": [
+            "E2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "age",
+      "title": "Market age",
+      "weight": 5,
+      "points": 0.0,
+      "available": true,
+      "verdict": "SEASONED",
+      "detail": "Oldest known DEX pool is 219 days old. Most long-tail rugs and abandonments happen inside the first month.",
+      "figures": [
+        {
+          "label": "oldest_pool_created_at",
+          "value": "2026-05-01T00:00:06Z",
+          "unit": "",
+          "evidence": [
+            "E4"
+          ]
+        },
+        {
+          "label": "market_age_days",
+          "value": 219,
+          "unit": "days",
+          "evidence": [
+            "E4"
+          ]
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "risk_score": 18.2,
+    "band": "LOW RISK",
+    "band_note": "Structure looks sound; residual risk is mostly market risk.",
+    "coverage_pct": 85.0,
+    "points": 15.5,
+    "available_weight": 85,
+    "total_weight": 100
+  },
+  "comparables": {
+    "category": "Stablecoins",
+    "peers": [
+      {
+        "id": "tether",
+        "symbol": "USDT",
+        "market_cap_usd": 172530610940,
+        "price_change_24h_pct": 0.01814
+      },
+      {
+        "id": "usd-coin",
+        "symbol": "USDC",
+        "market_cap_usd": 68829084917,
+        "price_change_24h_pct": -0.01028
+      },
+      {
+        "id": "usds",
+        "symbol": "USDS",
+        "market_cap_usd": 6727235604,
+        "price_change_24h_pct": -0.00705
+      },
+      {
+        "id": "ethena-usde",
+        "symbol": "USDE",
+        "market_cap_usd": 4812111165,
+        "price_change_24h_pct": 0.03211
+      },
+      {
+        "id": "dai",
+        "symbol": "DAI",
+        "market_cap_usd": 4236515408,
+        "price_change_24h_pct": -0.02794
+      }
+    ],
+    "median_mcap_usd": 272614598.0,
+    "mcap_percentile": 96.0,
+    "evidence": [
+      "E13",
+      "E12"
+    ]
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "coingecko",
+      "endpoint": "https://api.coingecko.com/api/v3/coins/solana/contract/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "fetched_at": "2026-12-06T00:56:47Z",
+      "http_status": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "E2",
+      "source": "coingecko",
+      "endpoint": "https://api.coingecko.com/api/v3/coins/usd-coin",
+      "fetched_at": "2026-12-06T00:56:49Z",
+      "http_status": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "E3",
+      "source": "coingecko",
+      "endpoint": "https://api.coingecko.com/api/v3/coins/usd-coin/market_chart",
+      "fetched_at": "2026-12-06T00:56:51Z",
+      "http_status": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "E4",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/pools",
+      "fetched_at": "2026-12-06T00:56:53Z",
+      "http_status": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "E5",
+      "source": "solana-rpc",
+      "endpoint": "https://solana-rpc.publicnode.com getAccountInfo",
+      "fetched_at": "2026-12-06T00:56:54Z",
+      "http_status": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "E6",
+      "source": "solana-rpc",
+      "endpoint": "https://solana-rpc.publicnode.com getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:57:01Z",
+      "http_status": 403,
+      "ok": false,
+      "note": "HTTP 403"
+    },
+    {
+      "id": "E7",
+      "source": "solana-rpc",
+      "endpoint": "https://api.mainnet-beta.solana.com getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:57:05Z",
+      "http_status": 403,
+      "ok": false,
+      "note": "HTTP 403"
+    },
+    {
+      "id": "E8",
+      "source": "solana-rpc",
+      "endpoint": "https://solana.drpc.org getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:57:09Z",
+      "http_status": 400,
+      "ok": false,
+      "note": "HTTP 400"
+    },
+    {
+      "id": "E9",
+      "source": "solana-rpc",
+      "endpoint": "https://solana-rpc.publicnode.com getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:57:17Z",
+      "http_status": 403,
+      "ok": false,
+      "note": "HTTP 403"
+    },
+    {
+      "id": "E10",
+      "source": "solana-rpc",
+      "endpoint": "https://api.mainnet-beta.solana.com getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:57:21Z",
+      "http_status": 403,
+      "ok": false,
+      "note": "HTTP 403"
+    },
+    {
+      "id": "E11",
+      "source": "solana-rpc",
+      "endpoint": "https://solana.drpc.org getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:57:25Z",
+      "http_status": 400,
+      "ok": false,
+      "note": "HTTP 400"
+    },
+    {
+      "id": "E12",
+      "source": "coingecko",
+      "endpoint": "https://api.coingecko.com/api/v3/coins/categories/list",
+      "fetched_at": "2026-12-06T00:57:27Z",
+      "http_status": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "E13",
+      "source": "coingecko",
+      "endpoint": "https://api.coingecko.com/api/v3/coins/markets",
+      "fetched_at": "2026-12-06T00:57:29Z",
+      "http_status": 200,
+      "ok": true,
+      "note": ""
+    }
+  ],
+  "attribution": "Market data by CoinGecko (https://www.coingecko.com). Onchain pool data via CoinGecko onchain / GeckoTerminal. Solana state via public JSON-RPC.",
+  "disclaimer": "Automated risk screening from public data. Not financial advice. Every figure cites its source in the evidence list; verify before acting."
+}

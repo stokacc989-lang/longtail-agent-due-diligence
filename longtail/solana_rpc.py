@@ -113,7 +113,7 @@ class SolanaRPC:
             param_variants.append(params[:-1])
         for variant_idx, variant in enumerate(param_variants):
             for url in endpoints:
-                for attempt in range(2):
+                for attempt in range(3):
                     payload = {"jsonrpc": "2.0", "id": 1, "method": method, "params": variant}
                     try:
                         resp = requests.post(
@@ -125,10 +125,10 @@ class SolanaRPC:
                         if resp.status_code == 429:
                             last_ev = self.log.add(
                                 "solana-rpc", f"{url} {method}", 429, False,
-                                "rate limited" + ("; retrying once" if attempt == 0 else ""),
+                                "rate limited" + ("; backing off" if attempt < 2 else ""),
                             )
-                            if attempt == 0:
-                                time.sleep(4)
+                            if attempt < 2:
+                                time.sleep(8)
                                 continue
                             break
                         if resp.status_code >= 400:
@@ -164,8 +164,18 @@ class SolanaRPC:
         if not result or not result.get("value"):
             return None, ev
         value = result["value"]
-        raw = base64.b64decode(value["data"][0])
-        parsed = parse_mint_account(raw)
+        data_field = value.get("data")
+        if isinstance(data_field, list) and data_field:
+            raw = base64.b64decode(data_field[0])
+        elif isinstance(data_field, str):
+            # bare-params fallback returns base58-encoded data
+            raw = b58decode(data_field)
+        else:
+            return None, ev
+        try:
+            parsed = parse_mint_account(raw)
+        except ValueError:
+            return None, ev
         parsed["owner_program"] = value.get("owner")
         parsed["is_token_2022"] = value.get("owner") == TOKEN_2022_PROGRAM
         parsed["slot"] = (result.get("context") or {}).get("slot")

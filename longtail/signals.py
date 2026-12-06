@@ -139,7 +139,12 @@ def sig_holder_concentration(
 
 # ----------------------------------------------------------------- liquidity
 
-def sig_liquidity_depth(total_reserve_usd: float | None, pool_count: int | None, ev: list[str]) -> Signal:
+def sig_liquidity_depth(
+    total_reserve_usd: float | None,
+    pool_count: int | None,
+    ev: list[str],
+    market_cap: float | None = None,
+) -> Signal:
     if total_reserve_usd is None:
         return _unavailable("liquidity_depth", "Liquidity depth", 15, "Pool reserve data unavailable.")
     r = total_reserve_usd
@@ -161,6 +166,12 @@ def sig_liquidity_depth(total_reserve_usd: float | None, pool_count: int | None,
         f"Aggregate DEX pool reserve is ${r:,.0f} across {pool_count} pool(s). "
         "Reserve is what actually pays sellers; below ~$250k even modest exits move price hard."
     )
+    if market_cap and r > market_cap:
+        detail += (
+            " Caution: source-reported reserve exceeds the token's market cap, "
+            "which suggests spoofed or mispriced pools in the source data — "
+            "the depth verdict should be read with that in mind."
+        )
     return Signal("liquidity_depth", "Liquidity depth", 15, points, verdict, detail, figs)
 
 

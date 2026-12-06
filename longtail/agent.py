@@ -176,7 +176,7 @@ class DueDiligenceAgent:
                     pools, pool_ev = normalize_pools(res.data), [res.evidence.id]
         # fall back to top-pool OHLCV for volatility when CG chart is missing;
         # young pools have <8 daily candles, so drop to hourly and scale.
-        if (prices is None or len(prices) < 8) and pools.get("top_pool", {}).get("address"):
+        if (prices is None or len(prices) < 8) and (pools.get("top_pool") or {}).get("address"):
             top_addr = pools["top_pool"]["address"]
             ohlcv = self.gt.pool_ohlcv(top_addr, "day", 30)
             rows = []
@@ -219,7 +219,6 @@ class DueDiligenceAgent:
         supply_ui = None
         if mint:
             mint_info, mint_ev_obj = self.rpc.mint_info(mint)
-            largest, largest_ev_obj = self.rpc.largest_accounts(mint)
             if mint_info:
                 # supply already parsed from the mint account itself —
                 # one less RPC call against throttled public endpoints
@@ -228,6 +227,15 @@ class DueDiligenceAgent:
                 supply, _supply_ev = self.rpc.token_supply(mint)
                 if supply:
                     supply_ui = _f(supply.get("uiAmountString") or supply.get("uiAmount"))
+            # Holder data: CoinGecko onchain top_holders in key modes
+            # (Analyst plan includes holder data), Solana RPC otherwise.
+            if self.cfg.mode in ("analyst", "demo-key"):
+                holders_res = self.cg.onchain_top_holders(mint)
+                if holders_res.ok:
+                    largest = self._normalize_cg_holders(holders_res.data, supply_ui)
+                    largest_ev_obj = holders_res.evidence
+            if largest is None:
+                largest, largest_ev_obj = self.rpc.largest_accounts(mint)
         mint_ev = [mint_ev_obj.id] if mint_ev_obj else []
         holder_ev = [e for e in (largest_ev_obj.id if largest_ev_obj else None,) if e]
 
@@ -236,7 +244,7 @@ class DueDiligenceAgent:
             sig.sig_mint_authority(mint_info, is_stablecoin, mint_ev),
             sig.sig_freeze_authority(mint_info, is_stablecoin, mint_ev),
             sig.sig_holder_concentration(largest, supply_ui, holder_ev + mint_ev),
-            sig.sig_liquidity_depth(pools["total_reserve_usd"], pools["pool_count"], pool_ev),
+            sig.sig_liquidity_depth(pools["total_reserve_usd"], pools["pool_count"], pool_ev, mcap_effective),
             sig.sig_liquidity_ratio(pools["total_reserve_usd"], mcap_effective, pool_ev + mcap_ev),
             sig.sig_volume_health(volume_24h, mcap_effective, volume_ev + mcap_ev),
             sig.sig_volatility(prices, chart_ev, price_period_hours),
@@ -293,6 +301,23 @@ class DueDiligenceAgent:
         }
         return report
 
+    @staticmethod
+    def _normalize_cg_holders(payload, supply_ui: float | None) -> list | None:
+        """Normalize CoinGecko onchain top_holders into RPC-like shape."""
+        if not payload or not isinstance(payload.get("data"), list):
+            return None
+        out = []
+        for item in payload["data"]:
+            attrs = item.get("attributes") or {}
+            amount = _f(attrs.get("amount"))
+            if amount is None and supply_ui:
+                pct = _f(attrs.get("percentage"))
+                if pct is not None:
+                    amount = supply_ui * pct / 100.0
+            if amount is not None:
+                out.append({"uiAmount": amount})
+        return out or None
+
     def _comparables(self, coin, cg_id, mcap) -> dict:
         out: dict = {"category": None, "peers": [], "median_mcap_usd": None,
                      "mcap_percentile": None, "evidence": []}
@@ -302,12 +327,18 @@ class DueDiligenceAgent:
             c for c in (coin.get("categories") or [])
             if c and c.lower() not in ("solana ecosystem",)
         ]
-        # CoinGecko category *names* differ from ids; /coins/{id} also
-        # returns category ids via the markets call only when we know
-        # the slug. Use the first category name slugified as a best
-        # effort and verify the token appears in the result.
-        for name in category_ids[:3]:
-            slug = name.lower().replace(" ", "-").replace("&", "and")
+        # Map category names to CoinGecko category ids via the official
+        # list (names like "Meme" map to ids like "meme-token").
+        name_to_id: dict[str, str] = {}
+        cat_res = self.cg.categories_list()
+        if cat_res.ok and isinstance(cat_res.data, list):
+            for row in cat_res.data:
+                if row.get("name") and row.get("category_id"):
+                    name_to_id[row["name"].lower()] = row["category_id"]
+        for name in category_ids[:4]:
+            slug = name_to_id.get(name.lower())
+            if not slug:
+                continue
             res = self.cg.markets_by_category(slug)
             if not res.ok or not isinstance(res.data, list) or not res.data:
                 continue
@@ -326,7 +357,7 @@ class DueDiligenceAgent:
             ]
             out["category"] = name
             out["peers"] = peers
-            out["evidence"] = [res.evidence.id]
+            out["evidence"] = [res.evidence.id, cat_res.evidence.id]
             if mcaps:
                 out["median_mcap_usd"] = statistics.median(mcaps)
                 if mcap:

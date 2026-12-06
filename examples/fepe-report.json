@@ -1,7 +1,7 @@
 {
   "report_type": "longtail-due-diligence",
   "version": "1.0",
-  "generated_at": "2026-12-06T00:33:50Z",
+  "generated_at": "2026-12-06T00:44:41Z",
   "data_mode": "demo",
   "data_mode_label": "DEMO MODE \u2014 CoinGecko public endpoints + GeckoTerminal onchain data (no API key)",
   "token": {
@@ -13,12 +13,12 @@
     "categories": [],
     "is_stablecoin_context": false,
     "market_cap_rank": null,
-    "price_usd": 0.0001470856183,
+    "price_usd": 0.0001469868827,
     "market_cap_usd": null,
-    "market_cap_proxy_usd": 147085.618332621,
+    "market_cap_proxy_usd": 146986.882738885,
     "market_cap_proxy_note": "FDV used as market-cap proxy (no CoinGecko listing; assumes fully circulating supply)",
-    "fdv_usd": 147085.618332621,
-    "volume_24h_usd": 422045.38662675,
+    "fdv_usd": 146986.882738885,
+    "volume_24h_usd": 425102.935628695,
     "price_change_24h_pct": null,
     "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
     "is_token_2022": true,
@@ -26,23 +26,23 @@
     "supply_ui": 941550883.104318
   },
   "pools": {
-    "total_reserve_usd": 24179.5895,
+    "total_reserve_usd": 24174.9826,
     "pool_count": 2,
     "oldest_pool_created_at": "2026-12-04T14:32:44Z",
     "top_pool": {
       "address": "2kL8RRToQjbs1n4oWzELA7G359Fmq4ADiMBrnzA8v8vj",
       "name": "FEPE / SOL",
-      "reserve_in_usd": 24179.5895,
+      "reserve_in_usd": 24174.9826,
       "pool_created_at": "2026-12-04T17:17:35Z",
-      "volume_24h_usd": 422045.38662675
+      "volume_24h_usd": 425102.935628695
     },
     "pools": [
       {
         "address": "2kL8RRToQjbs1n4oWzELA7G359Fmq4ADiMBrnzA8v8vj",
         "name": "FEPE / SOL",
-        "reserve_in_usd": 24179.5895,
+        "reserve_in_usd": 24174.9826,
         "pool_created_at": "2026-12-04T17:17:35Z",
-        "volume_24h_usd": 422045.38662675
+        "volume_24h_usd": 425102.935628695
       },
       {
         "address": "2byHy8qq4gvSNeYkC4KVsKX7PvWfL3PNJBE7gMJ82JHi",
@@ -109,11 +109,11 @@
       "points": 15.0,
       "available": true,
       "verdict": "CRITICAL",
-      "detail": "Aggregate DEX pool reserve is $24,180 across 2 pool(s). Reserve is what actually pays sellers; below ~$250k even modest exits move price hard.",
+      "detail": "Aggregate DEX pool reserve is $24,175 across 2 pool(s). Reserve is what actually pays sellers; below ~$250k even modest exits move price hard.",
       "figures": [
         {
           "label": "total_pool_reserve_usd",
-          "value": 24179.59,
+          "value": 24174.98,
           "unit": "USD",
           "evidence": [
             "E4"
@@ -136,11 +136,11 @@
       "points": 0.0,
       "available": true,
       "verdict": "HEALTHY",
-      "detail": "Pool reserve equals 16.44% of market cap. A low ratio means the quoted market cap is mostly notional \u2014 it cannot be realized by sellers.",
+      "detail": "Pool reserve equals 16.45% of market cap. A low ratio means the quoted market cap is mostly notional \u2014 it cannot be realized by sellers.",
       "figures": [
         {
           "label": "reserve_to_mcap_pct",
-          "value": 16.439,
+          "value": 16.447,
           "unit": "%",
           "evidence": [
             "E4",
@@ -149,7 +149,7 @@
         },
         {
           "label": "market_cap_usd",
-          "value": 147085.62,
+          "value": 146986.88,
           "unit": "USD",
           "evidence": [
             "E4",
@@ -169,7 +169,7 @@
       "figures": [
         {
           "label": "volume_24h_usd",
-          "value": 422045.39,
+          "value": 425102.94,
           "unit": "USD",
           "evidence": [
             "E4",
@@ -178,7 +178,7 @@
         },
         {
           "label": "volume_to_mcap_pct",
-          "value": 286.939,
+          "value": 289.211,
           "unit": "%",
           "evidence": [
             "E4",
@@ -291,7 +291,7 @@
       "id": "E1",
       "source": "coingecko",
       "endpoint": "https://api.coingecko.com/api/v3/coins/solana/contract/5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump",
-      "fetched_at": "2026-12-06T00:33:10Z",
+      "fetched_at": "2026-12-06T00:40:24Z",
       "http_status": 404,
       "ok": false,
       "note": "HTTP 404"
@@ -300,7 +300,7 @@
       "id": "E2",
       "source": "geckoterminal",
       "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump",
-      "fetched_at": "2026-12-06T00:33:21Z",
+      "fetched_at": "2026-12-06T00:40:40Z",
       "http_status": 200,
       "ok": true,
       "note": ""
@@ -309,7 +309,7 @@
       "id": "E3",
       "source": "geckoterminal",
       "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump",
-      "fetched_at": "2026-12-06T00:33:31Z",
+      "fetched_at": "2026-12-06T00:41:02Z",
       "http_status": 200,
       "ok": true,
       "note": ""
@@ -318,7 +318,7 @@
       "id": "E4",
       "source": "geckoterminal",
       "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump/pools",
-      "fetched_at": "2026-12-06T00:33:41Z",
+      "fetched_at": "2026-12-06T00:41:18Z",
       "http_status": 200,
       "ok": true,
       "note": ""
@@ -327,7 +327,7 @@
       "id": "E5",
       "source": "geckoterminal",
       "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/pools/2kL8RRToQjbs1n4oWzELA7G359Fmq4ADiMBrnzA8v8vj/ohlcv/day",
-      "fetched_at": "2026-12-06T00:33:45Z",
+      "fetched_at": "2026-12-06T00:41:35Z",
       "http_status": 200,
       "ok": true,
       "note": ""
@@ -336,7 +336,7 @@
       "id": "E6",
       "source": "geckoterminal",
       "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/pools/2kL8RRToQjbs1n4oWzELA7G359Fmq4ADiMBrnzA8v8vj/ohlcv/hour",
-      "fetched_at": "2026-12-06T00:33:46Z",
+      "fetched_at": "2026-12-06T00:42:04Z",
       "http_status": 200,
       "ok": true,
       "note": ""
@@ -345,7 +345,7 @@
       "id": "E7",
       "source": "solana-rpc",
       "endpoint": "https://solana-rpc.publicnode.com getAccountInfo",
-      "fetched_at": "2026-12-06T00:33:47Z",
+      "fetched_at": "2026-12-06T00:42:17Z",
       "http_status": 200,
       "ok": true,
       "note": ""
@@ -354,109 +354,91 @@
       "id": "E8",
       "source": "solana-rpc",
       "endpoint": "https://solana-rpc.publicnode.com getTokenLargestAccounts",
-      "fetched_at": "2026-12-06T00:33:48Z",
-      "http_status": 403,
+      "fetched_at": "2026-12-06T00:42:33Z",
+      "http_status": 429,
       "ok": false,
-      "note": "HTTP 403"
+      "note": "rate limited; backing off"
     },
     {
       "id": "E9",
       "source": "solana-rpc",
+      "endpoint": "https://solana-rpc.publicnode.com getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:42:52Z",
+      "http_status": 429,
+      "ok": false,
+      "note": "rate limited; backing off"
+    },
+    {
+      "id": "E10",
+      "source": "solana-rpc",
+      "endpoint": "https://solana-rpc.publicnode.com getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:43:09Z",
+      "http_status": 429,
+      "ok": false,
+      "note": "rate limited"
+    },
+    {
+      "id": "E11",
+      "source": "solana-rpc",
       "endpoint": "https://api.mainnet-beta.solana.com getTokenLargestAccounts",
-      "fetched_at": "2026-12-06T00:33:49Z",
+      "fetched_at": "2026-12-06T00:43:17Z",
       "http_status": 403,
       "ok": false,
       "note": "HTTP 403"
     },
     {
-      "id": "E10",
+      "id": "E12",
       "source": "solana-rpc",
       "endpoint": "https://solana.drpc.org getTokenLargestAccounts",
-      "fetched_at": "2026-12-06T00:33:50Z",
+      "fetched_at": "2026-12-06T00:43:28Z",
       "http_status": 400,
       "ok": false,
       "note": "HTTP 400"
     },
     {
-      "id": "E11",
-      "source": "solana-rpc",
-      "endpoint": "https://solana-rpc.publicnode.com getTokenLargestAccounts",
-      "fetched_at": "2026-12-06T00:33:50Z",
-      "http_status": null,
-      "ok": false,
-      "note": "transport error: ConnectionError"
-    },
-    {
-      "id": "E12",
-      "source": "solana-rpc",
-      "endpoint": "https://api.mainnet-beta.solana.com getTokenLargestAccounts",
-      "fetched_at": "2026-12-06T00:33:50Z",
-      "http_status": null,
-      "ok": false,
-      "note": "transport error: ProxyError"
-    },
-    {
       "id": "E13",
       "source": "solana-rpc",
-      "endpoint": "https://solana.drpc.org getTokenLargestAccounts",
-      "fetched_at": "2026-12-06T00:33:50Z",
-      "http_status": null,
+      "endpoint": "https://solana-rpc.publicnode.com getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:43:44Z",
+      "http_status": 429,
       "ok": false,
-      "note": "transport error: ProxyError"
+      "note": "rate limited; backing off"
     },
     {
       "id": "E14",
       "source": "solana-rpc",
-      "endpoint": "https://solana-rpc.publicnode.com getTokenSupply",
-      "fetched_at": "2026-12-06T00:33:50Z",
-      "http_status": null,
+      "endpoint": "https://solana-rpc.publicnode.com getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:44:03Z",
+      "http_status": 429,
       "ok": false,
-      "note": "transport error: ProxyError"
+      "note": "rate limited; backing off"
     },
     {
       "id": "E15",
       "source": "solana-rpc",
-      "endpoint": "https://api.mainnet-beta.solana.com getTokenSupply",
-      "fetched_at": "2026-12-06T00:33:50Z",
-      "http_status": null,
+      "endpoint": "https://solana-rpc.publicnode.com getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:44:22Z",
+      "http_status": 429,
       "ok": false,
-      "note": "transport error: ProxyError"
+      "note": "rate limited"
     },
     {
       "id": "E16",
       "source": "solana-rpc",
-      "endpoint": "https://solana.drpc.org getTokenSupply",
-      "fetched_at": "2026-12-06T00:33:50Z",
-      "http_status": null,
+      "endpoint": "https://api.mainnet-beta.solana.com getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:44:31Z",
+      "http_status": 403,
       "ok": false,
-      "note": "transport error: ProxyError"
+      "note": "HTTP 403"
     },
     {
       "id": "E17",
       "source": "solana-rpc",
-      "endpoint": "https://solana-rpc.publicnode.com getTokenSupply",
-      "fetched_at": "2026-12-06T00:33:50Z",
-      "http_status": null,
+      "endpoint": "https://solana.drpc.org getTokenLargestAccounts",
+      "fetched_at": "2026-12-06T00:44:41Z",
+      "http_status": 400,
       "ok": false,
-      "note": "transport error: ProxyError"
-    },
-    {
-      "id": "E18",
-      "source": "solana-rpc",
-      "endpoint": "https://api.mainnet-beta.solana.com getTokenSupply",
-      "fetched_at": "2026-12-06T00:33:50Z",
-      "http_status": null,
-      "ok": false,
-      "note": "transport error: ProxyError"
-    },
-    {
-      "id": "E19",
-      "source": "solana-rpc",
-      "endpoint": "https://solana.drpc.org getTokenSupply",
-      "fetched_at": "2026-12-06T00:33:50Z",
-      "http_status": null,
-      "ok": false,
-      "note": "transport error: ProxyError"
+      "note": "HTTP 400"
     }
   ],
   "attribution": "Market data by CoinGecko (https://www.coingecko.com). Onchain pool data via CoinGecko onchain / GeckoTerminal. Solana state via public JSON-RPC.",

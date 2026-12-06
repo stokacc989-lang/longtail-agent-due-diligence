@@ -87,7 +87,14 @@ def render_markdown(report: dict) -> str:
             f"- ⚠ Signal coverage is {scoring['coverage_pct']}% — treat the band as "
             "provisional until the unavailable signals can be fetched."
         )
-    lines.append(f"- Categories: {', '.join(token.get('categories') or []) or 'n/a'}")
+    cats = token.get("categories") or []
+    if cats:
+        shown = ", ".join(cats[:6])
+        if len(cats) > 6:
+            shown += f", …and {len(cats) - 6} more"
+        lines.append(f"- Categories: {shown}")
+    else:
+        lines.append("- Categories: n/a")
     lines.append(f"- Token program: `{token.get('token_program')}`"
                  + (" (Token-2022)" if token.get("is_token_2022") else ""))
     if pools.get("top_pool"):
@@ -152,10 +159,13 @@ def render_markdown(report: dict) -> str:
 def render_terminal(report: dict) -> str:
     token = report.get("token") or {}
     scoring = report.get("scoring") or {}
+    mcap_text = _fmt_usd(token.get("market_cap_usd"))
+    if token.get("market_cap_usd") is None and token.get("market_cap_proxy_usd"):
+        mcap_text = _fmt_usd(token.get("market_cap_proxy_usd")) + " (FDV proxy)"
     lines = [
         f"=== {token.get('name')} ({token.get('symbol')}) — due diligence ===",
         f"Mint: {token.get('mint')}   CoinGecko: {token.get('coingecko_id')}",
-        f"Price {_fmt_usd(token.get('price_usd'))} | MCap {_fmt_usd(token.get('market_cap_usd'))} | "
+        f"Price {_fmt_usd(token.get('price_usd'))} | MCap {mcap_text} | "
         f"24h vol {_fmt_usd(token.get('volume_24h_usd'))}",
         f"RISK SCORE: {scoring.get('risk_score')}/100 — {scoring.get('band')} "
         f"(coverage {scoring.get('coverage_pct')}%)",
